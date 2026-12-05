@@ -1,0 +1,2 @@
+- Ajout de fonctionnalité pour prendre en charge l'utilisation par le propriétaire du profil.
+- Amélioration de l'API Dhizuku
