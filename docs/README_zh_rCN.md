@@ -26,7 +26,7 @@
 
 > [!IMPORTANT]
 > 我们强烈建议您在**不绑定任何账户**的情况下设置您的设备。
-> 如果您的设备已经创建了账户，您可能需要在启用 Dhizuku 之前移除这些账户。
+> 如果您的设备已经绑定了账户，您可能需要在启用 Dhizuku 之前移除这些账户。
 > 如果设备上**已配置任何账户**，我们可能无法提供支持。
 
 > [!TIP]
@@ -42,7 +42,7 @@ Android 6.0 ~ 17
 
 ## 参与翻译
 
-如果你想参与到Dhizuku的翻译工作中来，请前往[Weblate](https://hosted.weblate.org/engage/dhizuku/)。
+如果你想参与Dhizuku的翻译工作，请前往[Weblate](https://hosted.weblate.org/engage/dhizuku/)。
 如果您发现现有翻译中存在问题，请提出您的建议，以便修正错误或不恰当的文本。
 
 [![status](https://hosted.weblate.org/widgets/dhizuku/-/multi-auto.svg)](https://hosted.weblate.org/engage/dhizuku/)
