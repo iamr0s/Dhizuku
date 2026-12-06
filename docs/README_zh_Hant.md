@@ -51,6 +51,6 @@ Android 6.0 ~ 17
 
 如果您喜歡這款應用程式，請考慮[**捐款**](DONATE_zh_Hant.md)。
 
-## 開源協議
+## 授權條款
 
 Dhizuku 依據 [**GNU 通用公共授權條款第 3 版 (GPL-3)**](https://github.com/iamr0s/Dhizuku/blob/main/LICENSE) 發佈，未來仍將維持開源。
