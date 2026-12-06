@@ -3,9 +3,9 @@
 
 # Dhizuku
 
-[![下载](https://img.shields.io/github/downloads/iamr0s/Dhizuku/total?label=%E4%B8%8B%E8%BD%BD)](https://github.com/iamr0s/Dhizuku/releases)
-[![最新](https://img.shields.io/github/v/release/iamr0s/Dhizuku?label=%E6%9C%80%E6%96%B0)](https://github.com/iamr0s/Dhizuku/releases/latest)
-[![许可协议](https://img.shields.io/github/license/iamr0s/Dhizuku?label=%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE)](https://github.com/iamr0s/Dhizuku/blob/main/LICENSE)
+[![下载量](https://img.shields.io/github/downloads/iamr0s/Dhizuku/total?label=下载量)](https://github.com/iamr0s/Dhizuku/releases)
+[![最新版本](https://img.shields.io/github/v/release/iamr0s/Dhizuku?label=最新版本)](https://github.com/iamr0s/Dhizuku/releases/latest)
+[![许可协议](https://img.shields.io/github/license/iamr0s/Dhizuku?label=许可协议)](https://github.com/iamr0s/Dhizuku/blob/main/LICENSE)
 
 <a href="https://play.google.com/store/apps/details?id=com.rosan.dhizuku" target="_blank"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="70"></a>
 <a href="https://f-droid.org/packages/com.rosan.dhizuku/" target="_blank"><img src="https://f-droid.org/badge/get-it-on.png" height="70"></a>
