@@ -16,30 +16,41 @@
 
 ## 介紹
 
-參考Shizuku的設計理念，分享DeviceOwner（設備所有者）權限給其他應用程式
-
-## 支援版本
-
-Android 6.0 ~ 17
+參考 Shizuku 的設計理念，將 DeviceOwner（裝置擁有者）權限分享給其他應用程式
 
 ## 啟用教學
 
-- [Github Discussions](https://github.com/iamr0s/Dhizuku/discussions/16)
+有關如何為 Dhizuku 啟用 DeviceOwner 的說明，請前往
+[GitHub 討論區](https://github.com/iamr0s/Dhizuku/discussions/19) 頁面查看
+詳細指南。
 
-## 致開發者（接入Dhizuku API）
+> [!IMPORTANT]
+> 我們強烈建議您在**不綁定任何帳戶**的情況下設定您的裝置。
+> 如果您的裝置已經綁定了帳戶，您可能需要在啟用 Dhizuku 前移除這些帳戶。
+> 如果裝置上**已設定任何帳戶**，我們可能無法提供支援。
 
-- [Dhizuku API](https://github.com/iamr0s/Dhizuku-API.git)
+> [!TIP]
+> 對於 Android 12 及更高版本，透過 Shizuku 啟用此功能有助於避免因帳戶存在而引發的錯誤（**實驗性功能**）
+
+## 支援的版本
+
+Android 6.0 ~ 17
+
+## 致開發者
+
+希望使用 Dhizuku 的應用程式開發者可以利用 [Dhizuku API](https://github.com/iamr0s/Dhizuku-API) 來取得 DeviceOwner 權限。
 
 ## 參與翻譯
 
-若您想參與Dhizuku的翻譯工作，請前往[Weblate](https://hosted.weblate.org/engage/dhizuku/)
+如果你想參與 Dhizuku 的翻譯工作，請前往[Weblate](https://hosted.weblate.org/engage/dhizuku/)。
+如果您發現現有翻譯有問題，請提出您的建議，以便修正錯誤或不恰當的文字。
 
-[![翻譯狀態](https://hosted.weblate.org/widgets/dhizuku/-/multi-auto.svg)](https://hosted.weblate.org/engage/dhizuku/)
+[![status](https://hosted.weblate.org/widgets/dhizuku/-/multi-auto.svg)](https://hosted.weblate.org/engage/dhizuku/)
 
 ## 捐贈
 
-請參閱 [**此處**](DONATE_zh_Hant.md).
+如果您喜歡這款應用程式，請考慮[**捐款**](DONATE_zh_Hant.md)。
 
-## 開源授權
+## 授權條款
 
-Dhizuku目前基於 [**GNU General Public License v3 (GPL-3)**](http://www.gnu.org/copyleft/gpl.html) 開源，且保證未來將持續遵循此協議開源。
+Dhizuku 依據 [**GNU 通用公共授權條款第 3 版 (GPL-3)**](https://github.com/iamr0s/Dhizuku/blob/main/LICENSE) 發佈，未來仍將維持開源。
