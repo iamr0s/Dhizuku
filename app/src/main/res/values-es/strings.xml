@@ -20,7 +20,7 @@
     <string name="home_dhizuku_title">Activación por Dhizuku</string>
     <string name="home_dhizuku_dsp">Esta función permite transferir la propiedad a otras aplicaciones.</string>
     <string name="home_shizuku_title">Activación por Shizuku</string>
-    <string name="home_shizuku_dsp">Con Shizuku, tienes la posibilidad de ejecutar comandos ADB sin necesidad de una computadora. Por favor %1$s.</string>
+    <string name="home_shizuku_dsp">Con Shizuku, tienes la capacidad de ejecutar comandos ADB sin necesidad de una computadora. Por favor %1$s.</string>
     <string name="home_adb_title">Activación a través de ADB</string>
     <string name="home_adb_dsp">A través de ADB (depuración de USB), puede ejecutar algunos comandos privilegiados. Por favor %1$s.</string>
     <string name="home_adb_btn_view_command">Ver comando</string>
