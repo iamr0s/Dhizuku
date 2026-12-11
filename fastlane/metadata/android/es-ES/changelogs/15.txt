@@ -1,3 +1,3 @@
-- Añadir "Términos de uso" y "Política de privacidad"
-- Añadir diálogo de aceptación
-- Actualizar la traducción
+- Se añade "Términos de Uso" y "Directivas de Privacidad"
+- Se añade cuadro de dialogo de acuerdo
+- Traducción actualizada

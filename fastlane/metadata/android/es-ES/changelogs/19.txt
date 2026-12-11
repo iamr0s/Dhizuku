@@ -1,2 +1,2 @@
-- Añadir funcionalidad para soportar el uso por el propietario del perfil.
-- Mejorar Dhizuku-API
+- Añadir una funcionalidad que permita su uso por parte del propietario del perfil.
+- Mejora Dhizuku-API
