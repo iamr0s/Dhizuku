@@ -4,6 +4,7 @@
     tools:ignore="ExportedContentProvider,ForegroundServicesPolicy,ScopedStorage,QueryAllPackagesPermission,PackageVisibilityPolicy,ProtectedPermissions,SystemPermissionTypo,UnusedAttribute,UsesSdkOverrideLibrary">
 
     <uses-sdk tools:overrideLibrary="
+        androidx.biometric,
         androidx.navigation,
         androidx.navigation.common,
         androidx.navigation.compose,
