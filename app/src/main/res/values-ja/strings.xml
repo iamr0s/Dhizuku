@@ -33,6 +33,7 @@
     <string name="profile_owner_warning_title">警告</string>
     <string name="profile_owner_warning_dsp">これは意図を理解したユーザーのみがおこなえる変更です。Dhizukuの開発者はこのモード変更により生じた想定外の動作について一切の保証をいたしかねます。</string>
     <string name="ownership_warning_dsp">Dhizuku 以外に所有権を移しますか？\nこの動作は通常行う必要がなく、意図を理解しているユーザーのみ操作を続行してください。\n\n設定するアプリが移管または解除の機能を実装していない場合、権限を操作できなくなりますので、注意してください。</string>
+    <string name="profile_removal_warning_dsp">この操作により、既存のプライベートスペースや仕事用プロファイル、クローンプロファイルが削除されます。\n削除されたデータは復元できません。</string>
     <string name="donate">寄付</string>
     <string name="donate_hide_action">非表示にする</string>
     <string name="donate_hide_confirm_title">寄付ボタンを非表示</string>

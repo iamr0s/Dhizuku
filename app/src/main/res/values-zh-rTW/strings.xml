@@ -33,6 +33,7 @@
     <string name="profile_owner_warning_title">警告</string>
     <string name="profile_owner_warning_dsp">此項變更僅供了解其影響的使用者進行。Dhizuku 的開發者無法對因切換此模式所導致的非預期行為提供保證。</string>
     <string name="ownership_warning_dsp">是否要將所有權轉移給 Dhizuku 以外的應用程式？\n此操作通常不需要進行，請僅在了解其含義的情況下繼續。\n\n如果您設定的應用程式未實作移轉或解除功能，您將無法再操作這些權限，請注意。</string>
+    <string name="profile_removal_warning_dsp">此操作將刪除裝置上現有的私密空間、工作資料或複製資料。\n已刪除的資料無法復原。</string>
     <string name="donate">捐贈</string>
     <string name="donate_hide_action">隱藏</string>
     <string name="donate_hide_confirm_title">隱藏捐贈按鈕</string>

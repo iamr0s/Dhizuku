@@ -1,6 +1,8 @@
 package com.rosan.dhizuku.ui.page.settings.activate
 
 import android.content.ComponentName
+import android.content.Context
+import android.os.UserManager
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -91,7 +93,18 @@ fun ActivatePage(
     }
 
     val context = LocalContext.current
+    val ownershipWarning = stringResource(R.string.ownership_warning_dsp)
+    val profileRemovalWarning = stringResource(R.string.profile_removal_warning_dsp)
     var pendingActivation by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var pendingWarning by remember { mutableStateOf("") }
+
+    fun requestActivation(messages: List<String>, activate: () -> Unit) {
+        if (messages.isEmpty()) activate()
+        else {
+            pendingWarning = messages.joinToString("\n\n")
+            pendingActivation = activate
+        }
+    }
 
     LaunchedEffect(viewModel.state.data) {
         compState.value = viewModel.state.data.find { it.enabled }?.admin?.component
@@ -213,14 +226,23 @@ fun ActivatePage(
                         ActivateFab(
                             textRes = R.string.confirm,
                             onClick = {
-                                comp?.let {
-                                    when (ownerType) {
-                                        ActivateViewModel.OwnerType.Profile ->
-                                            viewModel.activateAsProfileOwner(mode = mode, comp = it)
+                                comp?.let { target ->
+                                    val activate = {
+                                        when (ownerType) {
+                                            ActivateViewModel.OwnerType.Profile ->
+                                                viewModel.activateAsProfileOwner(mode = mode, comp = target)
 
-                                        else ->
-                                            viewModel.activateAsDeviceOwner(mode = mode, comp = it)
+                                            else ->
+                                                viewModel.activateAsDeviceOwner(mode = mode, comp = target)
+                                        }
                                     }
+                                    val willBeDeviceOwner =
+                                        ownerType != ActivateViewModel.OwnerType.Profile
+                                    val messages = buildList {
+                                        if (willBeDeviceOwner && hasUserProfiles(context))
+                                            add(profileRemovalWarning)
+                                    }
+                                    requestActivation(messages, activate)
                                 }
                             }
                         )
@@ -240,8 +262,14 @@ fun ActivatePage(
                                     else
                                         viewModel.activateAsDeviceOwner(mode = mode, comp = target)
                                 }
-                                if (target.packageName == context.packageName) activate()
-                                else pendingActivation = activate
+                                val willBeDeviceOwner = !DhizukuState.state.isProfileOwner
+                                val messages = buildList {
+                                    if (target.packageName != context.packageName)
+                                        add(ownershipWarning)
+                                    if (willBeDeviceOwner && hasUserProfiles(context))
+                                        add(profileRemovalWarning)
+                                }
+                                requestActivation(messages, activate)
                             }
                         }
                     )
@@ -283,7 +311,7 @@ fun ActivatePage(
                 Text(stringResource(R.string.profile_owner_warning_title))
             },
             text = {
-                Text(stringResource(R.string.ownership_warning_dsp))
+                Text(pendingWarning)
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -449,3 +477,6 @@ private fun LazyItemScope.ItemWidget(
         }
     }
 }
+
+private fun hasUserProfiles(context: Context): Boolean =
+    (context.getSystemService(Context.USER_SERVICE) as UserManager).userProfiles.size > 1
