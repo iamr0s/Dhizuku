@@ -48,6 +48,7 @@
     <!-- Home - Deactivate -->
     <string name="home_deactivate_title">Deactivate</string>
     <string name="home_deactivate_dsp">Are you sure you want to deactivate?</string>
+    <string name="home_deactivating">Deactivating…</string>
 
     <!-- Owner -->
     <string name="confirm_device_owner">Device Owner</string>

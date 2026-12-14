@@ -4,6 +4,7 @@ import android.app.admin.DevicePolicyManager
 import android.content.ClipData
 import android.content.Context
 import android.os.Build
+import android.util.Log
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -47,6 +48,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
@@ -101,9 +103,13 @@ import com.rosan.dhizuku.ui.theme.exclude
 
 import kotlin.system.exitProcess
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 import org.koin.compose.koinInject
+
+private const val TAG = "DeactivateWidget"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -500,50 +506,82 @@ private fun LazyItemScope.AdbWidget() {
 @Composable
 private fun LazyItemScope.DeactivateWidget() {
     val context = LocalContext.current
-    val manager = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-    var state by remember {
-        mutableStateOf(false)
+    val manager = remember {
+        context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
     }
+    val scope = rememberCoroutineScope()
+    var confirm by remember { mutableStateOf(false) }
+    var deactivating by remember { mutableStateOf(false) }
     CardWidget(onClick = {
-        state = true
+        if (!deactivating) confirm = true
     }, icon = {
         Icon(imageVector = Icons.TwoTone.DoNotDisturbOn, contentDescription = null)
     }, title = {
         Text(stringResource(R.string.home_deactivate_title))
     })
-    if (!state) return
-    AlertDialog(onDismissRequest = {
-        state = false
-    }, confirmButton = {
-        TextButton(onClick = {
-            state = false
-        }) {
-            Text(stringResource(R.string.cancel))
-        }
-        TextButton(onClick = {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                try {
-                    @Suppress("DEPRECATION")
-                    manager.clearProfileOwner(DhizukuState.admin)
-                } catch (e: Throwable) {
-                    e.printStackTrace()
+    if (confirm) {
+        AlertDialog(onDismissRequest = {
+            confirm = false
+        }, confirmButton = {
+            TextButton(onClick = {
+                confirm = false
+            }) {
+                Text(stringResource(R.string.cancel))
+            }
+            TextButton(onClick = {
+                confirm = false
+                deactivating = true
+                scope.launch {
+                    withContext(Dispatchers.IO) { clearOwner(context, manager) }
+                    DhizukuState.sync(context)
+                    deactivating = false
                 }
+            }) {
+                Text(stringResource(R.string.confirm))
             }
-            try {
-                @Suppress("DEPRECATION")
-                manager.clearDeviceOwnerApp(context.packageName)
-            } catch (e: Throwable) {
-                e.printStackTrace()
+        }, title = {
+            Text(stringResource(R.string.home_deactivate_title))
+        }, text = {
+            Text(stringResource(R.string.home_deactivate_dsp))
+        })
+    }
+    if (deactivating) {
+        AlertDialog(onDismissRequest = {}, confirmButton = {}, title = {
+            Text(stringResource(R.string.home_deactivate_title))
+        }, text = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                Text(stringResource(R.string.home_deactivating))
             }
-            state = false
-        }) {
-            Text(stringResource(R.string.confirm))
+        })
+    }
+}
+
+@Suppress("DEPRECATION")
+private fun clearOwner(context: Context, manager: DevicePolicyManager) {
+    if (DhizukuState.state.isDeviceOwner) {
+        try {
+            manager.clearDeviceOwnerApp(context.packageName)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "failed to clear device owner", e)
         }
-    }, title = {
-        Text(stringResource(R.string.home_deactivate_title))
-    }, text = {
-        Text(stringResource(R.string.home_deactivate_dsp))
-    })
+    } else if (DhizukuState.state.isProfileOwner &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
+    ) {
+        try {
+            manager.clearProfileOwner(DhizukuState.admin)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "failed to clear profile owner", e)
+        }
+    }
+    try {
+        manager.removeActiveAdmin(DhizukuState.admin)
+    } catch (e: SecurityException) {
+        Log.w(TAG, "failed to remove active admin", e)
+    }
 }
 
 @Composable

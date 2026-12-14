@@ -28,6 +28,7 @@
     <string name="home_shutdown_dsp">Dhizuku가 자발적으로 그렇게 하지 않는 한, 시스템은 Dhizuku를 종료할 수 없습니다.</string>
     <string name="home_deactivate_title">비활성화</string>
     <string name="home_deactivate_dsp">정말로 비활성화 하시겠습니까?</string>
+    <string name="home_deactivating">비활성화하는 중…</string>
     <string name="confirm_device_owner">소유자</string>
     <string name="confirm_profile_owner">프로필 관리자</string>
     <string name="profile_owner_warning_title">경고</string>

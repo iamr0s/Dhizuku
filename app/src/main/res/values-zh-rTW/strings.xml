@@ -28,6 +28,7 @@
     <string name="home_shutdown_dsp">除非 Dhizuku 主動關閉，否則系統無法將其關閉。</string>
     <string name="home_deactivate_title">停用</string>
     <string name="home_deactivate_dsp">確認要停用嗎？</string>
+    <string name="home_deactivating">正在停用…</string>
     <string name="confirm_device_owner">裝置擁有者</string>
     <string name="confirm_profile_owner">設定檔擁有者</string>
     <string name="profile_owner_warning_title">警告</string>
