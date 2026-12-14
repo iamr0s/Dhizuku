@@ -107,7 +107,10 @@ class MyDhizukuService(context: Context, admin: ComponentName?, client: IDhizuku
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
             .build()
-        runCatching { manager.notify(OWNERSHIP_BLOCKED_NOTIFICATION_ID, notification) }
+        try {
+            manager.notify(OWNERSHIP_BLOCKED_NOTIFICATION_ID, notification)
+        } catch (_: IllegalArgumentException) {
+        }
     }
 
     private fun isOwnershipChange(binder: IBinder?, code: Int): Boolean {

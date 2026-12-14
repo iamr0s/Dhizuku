@@ -75,7 +75,10 @@ class DaemonService : Service(), KoinComponent {
 
     override fun onDestroy() {
         stopForegroundNotification()
-        runCatching { unregisterReceiver(packageReceiver) }
+        try {
+            unregisterReceiver(packageReceiver)
+        } catch (_: IllegalArgumentException) {
+        }
         super.onDestroy()
     }
 

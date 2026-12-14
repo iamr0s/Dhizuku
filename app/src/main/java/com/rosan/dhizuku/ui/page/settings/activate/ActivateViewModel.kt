@@ -244,12 +244,14 @@ class ActivateViewModel : ViewModel(), KoinComponent {
     }
 
     private fun refreshUserSetupComplete(userId: Int) {
-        runCatching {
+        try {
             requireBinderWrapperDevicePolicyManager(wrapper = {
                 ShizukuBinderWrapper(it)
             }) {
                 it.forceUpdateUserSetupComplete(userId)
             }
+        } catch (_: ReflectiveOperationException) {
+        } catch (_: SecurityException) {
         }
     }
 

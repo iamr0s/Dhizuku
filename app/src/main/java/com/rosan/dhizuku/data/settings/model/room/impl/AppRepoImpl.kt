@@ -58,12 +58,13 @@ class AppRepoImpl(
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val packageNames = packageManager.getPackagesForUid(entity.uid) ?: emptyArray()
         packageNames.forEach {
-            kotlin.runCatching {
+            try {
                 devicePolicyManager.setDelegatedScopes(
                     DhizukuState.admin,
                     it,
                     emptyList()
                 )
+            } catch (_: SecurityException) {
             }
         }
     }

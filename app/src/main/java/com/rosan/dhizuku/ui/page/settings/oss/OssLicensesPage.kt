@@ -1,5 +1,6 @@
 package com.rosan.dhizuku.ui.page.settings.oss
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 
 import androidx.compose.foundation.clickable
@@ -144,7 +145,12 @@ fun OssLicensesPage(
                         val url = library.source.ifBlank {
                             library.licenses.firstOrNull()?.url.orEmpty()
                         }
-                        if (url.isNotBlank()) runCatching { context.openUrlInBrowser(url) }
+                        if (url.isNotBlank()) {
+                            try {
+                                context.openUrlInBrowser(url)
+                            } catch (_: ActivityNotFoundException) {
+                            }
+                        }
                     }
                 )
             }

@@ -2,7 +2,6 @@ package com.rosan.dhizuku.data.common.util
 
 import android.app.KeyguardManager
 import android.content.Context
-import android.os.Build
 import android.util.Log
 
 import androidx.biometric.BiometricManager
@@ -12,6 +11,8 @@ import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+
+import com.rosan.dhizuku.R
 
 object BiometricAuth {
     private const val TAG = "BiometricAuth"
@@ -67,15 +68,11 @@ object BiometricAuth {
     }
 
     private fun buildInfo(activity: FragmentActivity): BiometricPrompt.PromptInfo {
-        val builder = BiometricPrompt.PromptInfo.Builder()
-            .setTitle(activity.getString(com.rosan.dhizuku.R.string.biometric_title))
-            .setSubtitle(activity.getString(com.rosan.dhizuku.R.string.biometric_subtitle))
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            builder.setAllowedAuthenticators(BIOMETRIC_STRONG or BIOMETRIC_WEAK or DEVICE_CREDENTIAL)
-        } else {
-            builder.setDeviceCredentialAllowed(true)
-        }
-        return builder.build()
+        return BiometricPrompt.PromptInfo.Builder()
+            .setTitle(activity.getString(R.string.biometric_title))
+            .setSubtitle(activity.getString(R.string.biometric_subtitle))
+            .setAllowedAuthenticators(BIOMETRIC_STRONG or BIOMETRIC_WEAK or DEVICE_CREDENTIAL)
+            .build()
     }
 
     private fun classify(errorCode: Int): Int {

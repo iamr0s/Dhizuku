@@ -5,15 +5,19 @@ import android.app.admin.DevicePolicyManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.provider.Telephony
 
 import com.rosan.dhizuku.ui.activity.SettingsActivity
 
 class DaemonReceiver : BroadcastReceiver() {
+    private companion object {
+        // Telephony.Sms.Intents.SECRET_CODE_ACTION is deprecated.
+        const val ACTION_SECRET_CODE = "android.provider.Telephony.SECRET_CODE"
+    }
+
     override fun onReceive(context: Context?, intent: Intent?) {
         context ?: return
         val action = intent?.action ?: return
-        if (action == Telephony.Sms.Intents.SECRET_CODE_ACTION) {
+        if (action == ACTION_SECRET_CODE) {
             context.startActivity(Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return
         }

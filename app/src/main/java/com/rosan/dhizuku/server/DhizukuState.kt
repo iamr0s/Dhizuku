@@ -56,13 +56,14 @@ data object DhizukuState {
         }
 
         permissions.forEach { permission ->
-            runCatching {
+            try {
                 dpm.setPermissionGrantState(
                     admin,
                     admin.packageName,
                     permission,
                     DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED
                 )
+            } catch (_: SecurityException) {
             }
         }
     }
