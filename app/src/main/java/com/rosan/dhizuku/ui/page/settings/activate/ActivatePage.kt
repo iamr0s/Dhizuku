@@ -90,6 +90,9 @@ fun ActivatePage(
         mutableStateOf<ComponentName?>(null)
     }
 
+    val context = LocalContext.current
+    var pendingActivation by remember { mutableStateOf<(() -> Unit)?>(null) }
+
     LaunchedEffect(viewModel.state.data) {
         compState.value = viewModel.state.data.find { it.enabled }?.admin?.component
     }
@@ -230,11 +233,15 @@ fun ActivatePage(
                             .padding(16.dp),
                         textRes = R.string.confirm,
                         onClick = {
-                            comp?.let {
-                                if (DhizukuState.state.isProfileOwner)
-                                    viewModel.activateAsProfileOwner(mode = mode, comp = it)
-                                else
-                                    viewModel.activateAsDeviceOwner(mode = mode, comp = it)
+                            comp?.let { target ->
+                                val activate = {
+                                    if (DhizukuState.state.isProfileOwner)
+                                        viewModel.activateAsProfileOwner(mode = mode, comp = target)
+                                    else
+                                        viewModel.activateAsDeviceOwner(mode = mode, comp = target)
+                                }
+                                if (target.packageName == context.packageName) activate()
+                                else pendingActivation = activate
                             }
                         }
                     )
@@ -261,6 +268,37 @@ fun ActivatePage(
                 isRefreshing = viewModel.state.loading
             )
         }
+    }
+
+    pendingActivation?.let { activate ->
+        AlertDialog(
+            onDismissRequest = { pendingActivation = null },
+            icon = {
+                Icon(
+                    imageVector = Icons.TwoTone.Warning,
+                    contentDescription = null
+                )
+            },
+            title = {
+                Text(stringResource(R.string.profile_owner_warning_title))
+            },
+            text = {
+                Text(stringResource(R.string.ownership_warning_dsp))
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingActivation = null
+                    activate()
+                }) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingActivation = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 
     if (viewModel.state.status == ActivateViewState.Status.Waiting) return

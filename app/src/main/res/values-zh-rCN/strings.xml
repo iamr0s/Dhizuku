@@ -32,6 +32,7 @@
     <string name="confirm_profile_owner">资料所有者</string>
     <string name="profile_owner_warning_title">警告</string>
     <string name="profile_owner_warning_dsp">此更改只应由了解其影响的用户进行。Dhizuku 的开发者无法对此模式更改导致的任何意外行为做出任何保证。</string>
+    <string name="ownership_warning_dsp">是否要将所有权转移给 Dhizuku 以外的应用？\n此操作通常无需进行，请仅在理解其含义的情况下继续。\n\n如果您设置的应用未实现移交或解除功能，您将无法再操作这些权限，请注意。</string>
     <string name="donate">捐赠</string>
     <string name="donate_hide_action">隐藏</string>
     <string name="donate_hide_confirm_title">隐藏捐赠按钮</string>

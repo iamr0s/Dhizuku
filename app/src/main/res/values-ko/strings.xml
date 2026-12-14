@@ -32,6 +32,7 @@
     <string name="confirm_profile_owner">프로필 관리자</string>
     <string name="profile_owner_warning_title">경고</string>
     <string name="profile_owner_warning_dsp">이 변경은 그 영향을 이해하는 사용자만 실행해야 합니다. Dhizuku 개발자는 이 모드 변경으로 인한 예기치 않은 동작에 대해 책임지지 않습니다.</string>
+    <string name="ownership_warning_dsp">Dhizuku 이외의 앱으로 소유권을 이전하시겠습니까?\n이 작업은 일반적으로 필요하지 않으며, 의도를 이해하는 사용자만 계속 진행하십시오.\n\n설정할 앱이 이전 또는 해제 기능을 구현하지 않은 경우 권한을 더 이상 조작할 수 없으니 주의하십시오.</string>
     <string name="donate">후원</string>
     <string name="donate_hide_action">감추기</string>
     <string name="donate_hide_confirm_title">후원 버튼 감추기</string>

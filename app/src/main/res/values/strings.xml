@@ -54,6 +54,7 @@
     <string name="confirm_profile_owner">Profile Owner</string>
     <string name="profile_owner_warning_title">Warning</string>
     <string name="profile_owner_warning_dsp">This is a change that should only be made by users who understand its implications. The developers of Dhizuku cannot guarantee anything about unexpected behavior caused by this mode change.</string>
+    <string name="ownership_warning_dsp">Transfer ownership to an app other than Dhizuku?\nThis is not something you normally need to do; continue only if you understand the implications.\n\nIf the app you set does not implement transferring or releasing ownership, you will no longer be able to control these permissions.</string>
 
     <!-- Donate -->
     <string name="donate">Donate</string>
