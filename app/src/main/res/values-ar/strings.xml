@@ -26,7 +26,7 @@
     <string name="home_adb_btn_view_command">عرض الأمر</string>
     <string name="home_shutdown_title">إيقاف التشغيل</string>
     <string name="home_shutdown_dsp">لن يتمكن النظام من إيقاف تشغيل Dhizuku ما لم يقم Dhizuku بذلك طواعية.</string>
-    <string name="home_deactivate_title">إلغاء التنشيط</string>
+    <string name="home_deactivate_title">الصفحة الرئيسية - إلغاء التفعيل</string>
     <string name="home_deactivate_dsp">هل أنت متأكد أنك تريد إلغاء التنشيط؟</string>
     <string name="confirm_device_owner">مالك الجهاز</string>
     <string name="confirm_profile_owner">مالك الملف الشخصي</string>
@@ -67,4 +67,5 @@
     <string name="oss_licenses">تراخيص مفتوحة المصدر</string>
     <string name="search">يبحث</string>
     <string name="used_by">يستخدم بواسطة: %1$s</string>
+    <string name="home_deactivating">إلغاء التنشيط</string>
 </resources>
