@@ -67,4 +67,7 @@
     <string name="oss_licenses">Licencie s otvoreným zdrojom</string>
     <string name="search">Hľadať</string>
     <string name="used_by">Používa: %1$s</string>
+    <string name="home_deactivating">Deaktivuje sa…</string>
+    <string name="ownership_warning_dsp">Preniesť vlastníctvo na inú aplikáciu ako Dhizuku?\nToto zvyčajne nie je potrebné robiť; pokračujte len vtedy, ak chápete dôsledky.\n\nAk aplikácia, ktorú nastavíte, nepodporuje prenos ani uvoľnenie vlastníctva, už nebudete môcť tieto povolenia spravovať.</string>
+    <string name="profile_removal_warning_dsp">Týmto sa odstráni existujúci súkromný priestor, pracovný profil alebo klonovaný profil v tomto zariadení.\nOdstránené údaje sa nedajú obnoviť.</string>
 </resources>
