@@ -67,4 +67,7 @@
     <string name="oss_licenses">Lisensi sumber terbuka</string>
     <string name="search">Mencari</string>
     <string name="used_by">Digunakan oleh: %1$s</string>
+    <string name="home_deactivating">Menonaktifkan…</string>
+    <string name="ownership_warning_dsp">Alihkan kepemilikan ke aplikasi selain Dhizuku?\nBiasanya Anda tidak perlu melakukan hal ini; lanjutkan hanya jika Anda memahami konsekuensinya.\n\nJika aplikasi yang Anda tetapkan tidak mendukung pengalihan atau pelepasan kepemilikan, Anda tidak akan bisa lagi mengontrol izin-izin tersebut.</string>
+    <string name="profile_removal_warning_dsp">Tindakan ini akan menghapus ruang pribadi, profil kerja, atau profil klon yang ada di perangkat ini.\nData yang telah dihapus tidak dapat dipulihkan.</string>
 </resources>
