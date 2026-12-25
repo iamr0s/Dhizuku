@@ -67,4 +67,7 @@
     <string name="oss_licenses">Licencias de código abierto</string>
     <string name="search">Buscar</string>
     <string name="used_by">Utilizado por: %1$s</string>
+    <string name="home_deactivating">Desactivando…</string>
+    <string name="ownership_warning_dsp">¿Transferir la titularidad a una aplicación distinta de Dhizuku?\nNormalmente no es necesario hacer esto; continúa sólo si comprendes las implicaciones.\n\nSi la aplicación que hayas configurado no permite transferir o ceder la titularidad, ya no podrás controlar estos permisos.</string>
+    <string name="profile_removal_warning_dsp">Esto eliminará el espacio privado, el perfil de trabajo o el perfil clonado existentes en este dispositivo.\nLos datos eliminados no se pueden recuperar.</string>
 </resources>
