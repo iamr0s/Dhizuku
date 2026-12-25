@@ -1,0 +1,2 @@
+- Menambahkan fitur untuk mendukung penggunaan oleh pemilik profil.
+- Menyempurnakan Dhizuku-API
