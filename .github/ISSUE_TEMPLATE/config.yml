@@ -9,6 +9,6 @@ contact_links:
   - name: How to setup with QR code
     url: https://github.com/iamr0s/Dhizuku/discussions/118
     about: Android 7.0 or later
-  - name: How to do if you cannot connect with Dhizuku v2.9
-    url: https://github.com/iamr0s/Dhizuku/discussions/114
-    about: For developers
+  - name: Android 6.0 or lower is not supported
+    url: https://github.com/iamr0s/Dhizuku/releases
+    about: Dhizuku 2.14.0 and later require Android 7.0 or later.
