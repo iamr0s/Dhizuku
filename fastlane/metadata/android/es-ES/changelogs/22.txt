@@ -1,0 +1,3 @@
+- Aumentar la versión mínima de Android compatible a la 7.0
+- Añadir API para informes de errores y registros de seguridad
+- Solucionar el fallo recurrente de la autenticación biométrica en algunos dispositivos
