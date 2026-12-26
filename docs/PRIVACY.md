@@ -42,10 +42,6 @@ Other permissions may be **used by third-party applications**(DPCs[^4]) that use
 
 > Required for profile operations from Dhizuku or other DPCs[^4].
 
-- `QUERY_ALL_PACKAGES`[^8]
-
-> Required to get the DPCs[^4] list.
-
 - `READ_EXTERNAL_STORAGE`[^9]
 - `WRITE_EXTERNAL_STORAGE`[^9]
 
@@ -63,13 +59,24 @@ Other permissions may be **used by third-party applications**(DPCs[^4]) that use
 
 > Required to enable Dhizuku's feature via Shizuku[^12].
 
+- `com.rosan.dhizuku.permission.BUGREPORT`
+
+> Declared by Dhizuku for other DPCs[^4].  
+> Only apps you grant this permission to can request a bugreport, and the bugreport is delivered only to the requesting app.  
+> Bugreports may contain sensitive device logs. Dhizuku does not collect or send them anywhere.
+
+- `com.rosan.dhizuku.permission.SECURITY_LOG`
+
+> Declared by Dhizuku for other DPCs[^4].  
+> Only apps you grant this permission to can enable security logging and receive security logs.  
+> Security logs may contain sensitive device events. Dhizuku does not collect or send them anywhere.
+
 [^4]: **D**evice **P**olicy **C**ontroller(s)
 [^12]: <https://github.com/RikkaApps/Shizuku>
 
 [^5]: <https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging>
 [^6]: <https://developer.android.com/develop/background-work/services/alarms/schedule#boot>
 [^7]: <https://developer.android.com/reference/android/accounts/AccountManager>
-[^8]: <https://developer.android.com/training/package-visibility/declaring#all-apps>
 [^9]: <https://developer.android.com/training/data-storage#permissions>
 [^10]: <https://developer.android.com/reference/android/provider/Settings#ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS>
 [^11]: <https://developer.android.com/work/versions/android-10#screen_lock_quality_check>

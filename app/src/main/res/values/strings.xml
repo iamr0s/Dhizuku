@@ -71,6 +71,8 @@
     <string name="block_app">Block App</string>
     <string name="app_blocked_notice">This app is blocked and cannot access Dhizuku</string>
     <string name="unblock_app">Unblock App</string>
+    <string name="permission_bugreport_label">Request bugreports</string>
+    <string name="permission_security_log_label">Access security logs</string>
     <string name="auto_deny_in">Auto-deny in</string>
     <string name="auto_deny_in_seconds">Auto-deny in %d seconds</string>
     <string name="denying_access">Denying access…</string>

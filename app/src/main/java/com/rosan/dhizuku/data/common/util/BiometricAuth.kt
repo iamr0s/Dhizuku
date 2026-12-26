@@ -68,11 +68,24 @@ object BiometricAuth {
     }
 
     private fun buildInfo(activity: FragmentActivity): BiometricPrompt.PromptInfo {
-        return BiometricPrompt.PromptInfo.Builder()
-            .setTitle(activity.getString(R.string.biometric_title))
-            .setSubtitle(activity.getString(R.string.biometric_subtitle))
-            .setAllowedAuthenticators(BIOMETRIC_STRONG or BIOMETRIC_WEAK or DEVICE_CREDENTIAL)
-            .build()
+        val combinations = listOf(
+            BIOMETRIC_STRONG or BIOMETRIC_WEAK or DEVICE_CREDENTIAL,
+            BIOMETRIC_WEAK or DEVICE_CREDENTIAL,
+            DEVICE_CREDENTIAL
+        )
+        var lastFailure: IllegalArgumentException? = null
+        for (authenticators in combinations) {
+            try {
+                return BiometricPrompt.PromptInfo.Builder()
+                    .setTitle(activity.getString(R.string.biometric_title))
+                    .setSubtitle(activity.getString(R.string.biometric_subtitle))
+                    .setAllowedAuthenticators(authenticators)
+                    .build()
+            } catch (e: IllegalArgumentException) {
+                lastFailure = e
+            }
+        }
+        throw lastFailure ?: IllegalStateException("no authenticator combination accepted")
     }
 
     private fun classify(errorCode: Int): Int {

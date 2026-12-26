@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:ignore="ExportedContentProvider,ForegroundServicesPolicy,ScopedStorage,QueryAllPackagesPermission,PackageVisibilityPolicy,ProtectedPermissions,SystemPermissionTypo,UnusedAttribute,UsesSdkOverrideLibrary">
+    tools:ignore="ExportedContentProvider,ForegroundServicesPolicy,ScopedStorage,QueryAllPackagesPermission,PackageVisibilityPolicy,ProtectedPermissions,SystemPermissionTypo,UnusedAttribute">
 
-    <uses-sdk tools:overrideLibrary="
-        androidx.biometric,
-        androidx.navigation,
-        androidx.navigation.common,
-        androidx.navigation.compose,
-        rikka.shizuku.api" />
+    <queries>
+        <intent>
+            <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+        </intent>
+    </queries>
 
     <permission
         android:name="${applicationId}.permission.API"
@@ -17,12 +16,25 @@
         android:label="@string/app_name"
         android:protectionLevel="dangerous" />
 
+    <permission
+        android:name="${applicationId}.permission.BUGREPORT"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:description="@string/permission_bugreport_label"
+        android:label="@string/permission_bugreport_label"
+        android:protectionLevel="dangerous" />
+
+    <permission
+        android:name="${applicationId}.permission.SECURITY_LOG"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:description="@string/permission_security_log_label"
+        android:label="@string/permission_security_log_label"
+        android:protectionLevel="dangerous" />
+
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
@@ -120,12 +132,14 @@
 
         <service
             android:name=".server.DaemonService"
+            android:directBootAware="true"
             android:enabled="true"
             android:foregroundServiceType="remoteMessaging" />
 
         <receiver
             android:name=".server.DhizukuDAReceiver"
             android:description="@string/enable_dhizuku"
+            android:directBootAware="true"
             android:exported="true"
             android:permission="android.permission.BIND_DEVICE_ADMIN">
             <meta-data

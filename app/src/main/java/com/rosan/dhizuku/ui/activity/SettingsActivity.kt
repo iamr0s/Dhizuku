@@ -104,8 +104,14 @@ class SettingsActivity : FragmentActivity(), KoinComponent {
         authenticating = true
         BiometricAuth.prompt(this) { result ->
             authenticating = false
-            if (result == BiometricAuth.RESULT_AUTHENTICATED) unlocked = true
-            else finish()
+            when (result) {
+                BiometricAuth.RESULT_AUTHENTICATED -> unlocked = true
+                BiometricAuth.RESULT_UNAVAILABLE -> {
+                    settingsRepo.isBiometricEnabled = false
+                    unlocked = true
+                }
+                else -> finish()
+            }
         }
     }
 

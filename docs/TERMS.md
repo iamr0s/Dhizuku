@@ -46,7 +46,14 @@ This includes secondary users, work profiles and Private Space, together with al
 
 You are responsible for backing up any data you want to keep before activating Dhizuku.
 
-## 9. License
+## 9. Bugreport and Security Log Permissions
+
+Dhizuku declares the `com.rosan.dhizuku.permission.BUGREPORT` and `com.rosan.dhizuku.permission.SECURITY_LOG` permissions for other applications.  
+Granting either permission allows that application to obtain bugreports or security logs, which may contain sensitive information about your device and its use.
+
+You are solely responsible for deciding which applications to grant these permissions to, and for any consequences of granting them.
+
+## 10. License
 
 This application is licensed under the [GNU General Public License v3.0](https://github.com/iamr0s/Dhizuku/blob/main/LICENSE).  
 By using or distributing this app, you agree to comply with the terms of this license.

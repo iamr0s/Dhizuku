@@ -35,7 +35,7 @@ detailed guide.
 
 ## Supported Versions
 
-Android 6.0 ~ 17
+Android 7.0 ~ 17
 
 ## For Developers
 

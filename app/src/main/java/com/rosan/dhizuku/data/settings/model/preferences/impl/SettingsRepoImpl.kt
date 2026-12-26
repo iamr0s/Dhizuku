@@ -2,6 +2,7 @@ package com.rosan.dhizuku.data.settings.model.preferences.impl
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.UserManager
 import androidx.core.content.edit
 import com.rosan.dhizuku.data.common.util.asFlow
 import com.rosan.dhizuku.data.settings.repo.SettingsRepo
@@ -13,7 +14,12 @@ class SettingsRepoImpl : SettingsRepo, KoinComponent {
     private val context by inject<Context>()
 
     private val prefs: SharedPreferences by lazy {
-        context.getSharedPreferences("dhizuku_settings", Context.MODE_PRIVATE)
+        val deContext = context.createDeviceProtectedStorageContext()
+        val userManager = context.getSystemService(Context.USER_SERVICE) as? UserManager
+        if (userManager?.isUserUnlocked == true) {
+            deContext.moveSharedPreferencesFrom(context, "dhizuku_settings")
+        }
+        deContext.getSharedPreferences("dhizuku_settings", Context.MODE_PRIVATE)
     }
 
     override fun flowWhitelistMode(): Flow<Boolean> =

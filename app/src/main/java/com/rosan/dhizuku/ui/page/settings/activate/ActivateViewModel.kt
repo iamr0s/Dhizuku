@@ -291,16 +291,13 @@ class ActivateViewModel : ViewModel(), KoinComponent {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             clazz.getDeclaredMethod("setDeviceOwner", ComponentName::class.java, Int::class.java)
                 .also { it.isAccessible = true }.invoke(this, who, userId) as? Boolean ?: false
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        } else {
             clazz.getDeclaredMethod(
                 "setDeviceOwner",
                 ComponentName::class.java,
                 String::class.java,
                 Int::class.java
             ).also { it.isAccessible = true }.invoke(this, who, ownerName, userId) as? Boolean ?: false
-        } else {
-            clazz.getDeclaredMethod("setDeviceOwner", String::class.java, String::class.java)
-                .also { it.isAccessible = true }.invoke(this, who.packageName, ownerName) as? Boolean ?: false
         }
     }
 
@@ -313,20 +310,17 @@ class ActivateViewModel : ViewModel(), KoinComponent {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             clazz.getDeclaredMethod("setProfileOwner", ComponentName::class.java, Int::class.java)
                 .also { it.isAccessible = true }.invoke(this, who, userId) as? Boolean ?: false
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        } else {
             clazz.getDeclaredMethod(
                 "setProfileOwner",
                 ComponentName::class.java,
                 String::class.java,
                 Int::class.java
             ).also { it.isAccessible = true }.invoke(this, who, ownerName, userId) as? Boolean ?: false
-        } else {
-            clazz.getDeclaredMethod("setProfileOwner", ComponentName::class.java, String::class.java, Int::class.java)
-                .also { it.isAccessible = true }.invoke(this, who, ownerName, userId) as? Boolean ?: false
         }
     }
 
-    @SuppressLint("PrivateApi")
+    @SuppressLint("PrivateApi", "SoonBlockedPrivateApi")
     private fun requireBinderWrapperDevicePolicyManager(
         wrapper: (IBinder) -> IBinder,
         action: (DevicePolicyManager) -> Unit

@@ -1,0 +1,3 @@
+- Raise the minimum supported Android version to 7.0
+- Add bugreport and security log APIs
+- Fix biometric authentication repeatedly failing on some devices

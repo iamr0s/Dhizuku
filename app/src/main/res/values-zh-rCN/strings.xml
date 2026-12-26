@@ -45,6 +45,8 @@
     <string name="block_app">屏蔽应用</string>
     <string name="app_blocked_notice">此应用已被屏蔽，无法访问 Dhizuku</string>
     <string name="unblock_app">取消屏蔽应用</string>
+    <string name="permission_bugreport_label">请求错误报告</string>
+    <string name="permission_security_log_label">访问安全日志</string>
     <string name="auto_deny_in">自动拒绝：</string>
     <string name="auto_deny_in_seconds">将在 %d 秒后自动拒绝</string>
     <string name="denying_access">拒绝访问…</string>

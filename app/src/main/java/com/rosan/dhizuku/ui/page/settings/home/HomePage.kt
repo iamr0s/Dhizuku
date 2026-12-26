@@ -568,9 +568,7 @@ private fun clearOwner(context: Context, manager: DevicePolicyManager) {
         } catch (e: SecurityException) {
             Log.w(TAG, "failed to clear device owner", e)
         }
-    } else if (DhizukuState.state.isProfileOwner &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
-    ) {
+    } else if (DhizukuState.state.isProfileOwner) {
         try {
             manager.clearProfileOwner(DhizukuState.admin)
         } catch (e: SecurityException) {

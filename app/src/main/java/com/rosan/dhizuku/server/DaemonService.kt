@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -107,11 +106,9 @@ class DaemonService : Service(), KoinComponent {
         }
         val manager = NotificationManagerCompat.from(this)
 
-
         val channel = NotificationChannelCompat.Builder(
             NOTIFICATION_CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_LOW
-        ).setName(getString(R.string.daemon_service_notification_title))
-            .setDescription(getString(R.string.daemon_service_notification_text)).build()
+        ).setName(getString(R.string.daemon_service_notification_title)).build()
         manager.createNotificationChannel(channel)
 
         val contentIntent = PendingIntent.getActivity(
@@ -125,7 +122,6 @@ class DaemonService : Service(), KoinComponent {
 
         val notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
             .setContentTitle(getString(R.string.daemon_service_notification_title))
-            .setContentText(getString(R.string.daemon_service_notification_text))
             .setContentIntent(contentIntent)
             .setSmallIcon(R.drawable.round_hourglass_empty_black_24).setSilent(true).setSound(null)
             .setPriority(NotificationCompat.PRIORITY_LOW).build()
@@ -134,11 +130,6 @@ class DaemonService : Service(), KoinComponent {
     }
 
     private fun stopForegroundNotification() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            stopForeground(STOP_FOREGROUND_REMOVE)
-        } else {
-            @Suppress("DEPRECATION")
-            stopForeground(true)
-        }
+        stopForeground(STOP_FOREGROUND_REMOVE)
     }
 }

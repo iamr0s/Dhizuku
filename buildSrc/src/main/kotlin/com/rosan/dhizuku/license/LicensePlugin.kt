@@ -27,69 +27,72 @@ class LicensePlugin : Plugin<Project> {
         val outputDir = project.layout.buildDirectory.dir("generated/licenseData")
 
         val task = project.tasks.register("generateLicenseData") {
-            notCompatibleWithConfigurationCache("Resolves the dependency graph at execution time")
             outputs.dir(outputDir)
+        }
 
-            doLast {
-                val root = project.configurations.getByName("releaseRuntimeClasspath")
-                    .incoming.resolutionResult.root
-                val parents = linkedMapOf<String, MutableSet<String>>()
-                val components = linkedMapOf<String, ModuleComponentIdentifier>()
-                val visited = mutableSetOf<String>()
+        project.afterEvaluate {
+            val root = project.configurations.getByName("releaseRuntimeClasspath")
+                .incoming.resolutionResult.root
+            val parents = linkedMapOf<String, MutableSet<String>>()
+            val components = linkedMapOf<String, ModuleComponentIdentifier>()
+            val visited = mutableSetOf<String>()
 
-                fun idOf(component: ResolvedComponentResult): String? =
-                    (component.id as? ModuleComponentIdentifier)
-                        ?.let { "${it.group}:${it.module}" }
+            fun idOf(component: ResolvedComponentResult): String? =
+                (component.id as? ModuleComponentIdentifier)
+                    ?.let { "${it.group}:${it.module}" }
 
-                fun walk(component: ResolvedComponentResult, parent: String?) {
-                    val current = idOf(component)
-                    if (current != null) {
-                        components[current] = component.id as ModuleComponentIdentifier
-                        if (!visited.add(current)) return
-                    }
-
-                    component.dependencies.forEach { dependency ->
-                        if (dependency !is ResolvedDependencyResult) return@forEach
-                        val child = idOf(dependency.selected) ?: return@forEach
-                        parents.getOrPut(child) { mutableSetOf() }
-                            .add(parent ?: "__app__")
-                        walk(dependency.selected, child)
-                    }
+            fun walk(component: ResolvedComponentResult, parent: String?) {
+                val current = idOf(component)
+                if (current != null) {
+                    components[current] = component.id as ModuleComponentIdentifier
+                    if (!visited.add(current)) return
                 }
+                component.dependencies.forEach { dependency ->
+                    if (dependency !is ResolvedDependencyResult) return@forEach
+                    val child = idOf(dependency.selected) ?: return@forEach
+                    parents.getOrPut(child) { mutableSetOf() }
+                        .add(parent ?: "__app__")
+                    walk(dependency.selected, child)
+                }
+            }
 
-                walk(root, null)
+            walk(root, null)
 
-                val poms = resolvePoms(project, components.values)
-                val libraries = components.entries.map { (id, component) ->
-                    val info = poms[id]?.let(::parsePom)
-                    val name: String = info?.name?.takeIf { it.isNotBlank() } ?: component.module
-                    val scm: Map<String, String> = mapOf("url" to info?.source.orEmpty())
-                    val licenses: List<Map<String, String>> = info?.licenses.orEmpty().map {
-                        mapOf("name" to it.first, "url" to it.second)
-                    }
-                    linkedMapOf<String, Any>(
-                        "uniqueId" to id,
-                        "name" to name,
-                        "artifactVersion" to component.version,
-                        "website" to info?.website.orEmpty(),
-                        "scm" to scm,
-                        "licenses" to licenses
-                    )
-                }.sortedBy { it["name"] as String }
-
-                val output = outputDir.get().asFile.resolve("raw")
-                output.mkdirs()
-                output.resolve("licenses.json").writeText(
-                    JsonOutput.toJson(mapOf("libraries" to libraries))
+            val poms = resolvePoms(project, components.values)
+            val libraries = components.entries.map { (id, component) ->
+                val info = poms[id]?.let(::parsePom)
+                val name: String = info?.name?.takeIf { it.isNotBlank() } ?: component.module
+                val scm: Map<String, String> = mapOf("url" to info?.source.orEmpty())
+                val licenses: List<Map<String, String>> = info?.licenses.orEmpty().map {
+                    mapOf("name" to it.first, "url" to it.second)
+                }
+                linkedMapOf<String, Any>(
+                    "uniqueId" to id,
+                    "name" to name,
+                    "artifactVersion" to component.version,
+                    "website" to info?.website.orEmpty(),
+                    "scm" to scm,
+                    "licenses" to licenses
                 )
-                output.resolve("dependencies.json").writeText(
-                    JsonOutput.toJson(
-                        mapOf(
-                            "parents" to parents.toSortedMap()
-                                .mapValues { (_, values) -> values.sorted() }
-                        )
-                    )
+            }.sortedBy { it["name"] as String }
+
+            val librariesJson = JsonOutput.toJson(mapOf("libraries" to libraries))
+            val dependenciesJson = JsonOutput.toJson(
+                mapOf(
+                    "parents" to parents.toSortedMap()
+                        .mapValues { (_, values) -> values.sorted() }
                 )
+            )
+
+            task.configure {
+                inputs.property("librariesJson", librariesJson)
+                inputs.property("dependenciesJson", dependenciesJson)
+                doLast {
+                    val output = outputDir.get().asFile.resolve("raw")
+                    output.mkdirs()
+                    output.resolve("licenses.json").writeText(librariesJson)
+                    output.resolve("dependencies.json").writeText(dependenciesJson)
+                }
             }
         }
 

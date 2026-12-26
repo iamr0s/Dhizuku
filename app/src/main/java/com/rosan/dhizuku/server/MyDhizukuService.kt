@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -134,6 +135,23 @@ class MyDhizukuService(context: Context, admin: ComponentName?, client: IDhizuku
 
         if (!entity.allowApi || entity.blocked) {
             return false
+        }
+
+        val permission = when (func) {
+            "bugreport" -> "${context.packageName}.permission.BUGREPORT"
+            "security_logging" -> "${context.packageName}.permission.SECURITY_LOG"
+            else -> null
+        }
+        if (permission != null) {
+            val owner = runCatching {
+                context.packageManager.getPermissionInfo(permission, 0).packageName
+            }.getOrNull()
+            if (owner != context.packageName) {
+                return false
+            }
+            if (context.checkPermission(permission, callingPid, callingUid) != PackageManager.PERMISSION_GRANTED) {
+                return false
+            }
         }
 
         val signature = context.packageManager.getPackageInfoForUid(callingUid)?.signature ?: return false

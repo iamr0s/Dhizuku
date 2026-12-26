@@ -70,4 +70,6 @@
     <string name="oss_licenses">オープンソースライセンス</string>
     <string name="search">検索</string>
     <string name="used_by">使用元：%1$s</string>
+    <string name="permission_bugreport_label">バグレポートの要求</string>
+    <string name="permission_security_log_label">セキュリティログへのアクセス</string>
 </resources>
