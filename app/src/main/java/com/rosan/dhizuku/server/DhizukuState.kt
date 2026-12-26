@@ -12,6 +12,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.rosan.dhizuku.BuildConfig
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 data object DhizukuState {
     data class State(val isDeviceOwner: Boolean = false, val isProfileOwner: Boolean = false) {
@@ -41,7 +44,9 @@ data object DhizukuState {
     }
 
     private fun onEnabled(context: Context, dpm: DevicePolicyManager, admin: ComponentName) {
-        grantPermissions(context, dpm, admin)
+        CoroutineScope(Dispatchers.IO).launch {
+            grantPermissions(context, dpm, admin)
+        }
     }
 
     private fun onDisabled(context: Context, dpm: DevicePolicyManager, admin: ComponentName) {
