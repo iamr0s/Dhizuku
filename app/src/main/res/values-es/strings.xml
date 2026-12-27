@@ -71,4 +71,5 @@
     <string name="ownership_warning_dsp">¿Transferir la titularidad a una aplicación distinta de Dhizuku?\nNormalmente no es necesario hacer esto; continúa sólo si comprendes las implicaciones.\n\nSi la aplicación que hayas configurado no permite transferir o ceder la titularidad, ya no podrás controlar estos permisos.</string>
     <string name="profile_removal_warning_dsp">Esto eliminará el espacio privado, el perfil de trabajo o el perfil clonado existentes en este dispositivo.\nLos datos eliminados no se pueden recuperar.</string>
     <string name="permission_security_log_label">Acceder a los registros de seguridad</string>
+    <string name="permission_bugreport_label">Pedir informes de fallos</string>
 </resources>
