@@ -1,0 +1,3 @@
+- Zvýšenie minimálnej podporovanej verzie systému Android na 7.0
+- Pridanie rozhraní API pre hlásenie chýb a bezpečnostný protokol
+- Oprava opakovaného zlyhávania biometrickej autentifikácie na niektorých zariadeniach
