@@ -136,7 +136,9 @@ private fun ItemsWidget(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        items(viewModel.state.data, key = { it.applicationInfo.uid }) {
+        // One row per package: packages that share a UID (android:sharedUserId) share the
+        // access too, and a key has to be the row's own.
+        items(viewModel.state.data, key = { it.applicationInfo.packageName }) {
             ItemWidget(
                 viewModel = viewModel,
                 data = it
