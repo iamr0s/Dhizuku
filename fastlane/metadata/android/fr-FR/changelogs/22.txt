@@ -1,0 +1,3 @@
+- Augmentation de la version minimale d'Android requise à 7.0
+- Ajout des API de rapport de bugs et de journalisation de sécurité
+- Correction des échecs répétés d'authentification biométrique sur certains appareils
